@@ -78,18 +78,20 @@ const readyCount = computed(() => r.value?.readiness.filter((c) => c.status === 
 </script>
 
 <template>
-  <header class="top">
-    <div class="wrap top-inner">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">ヘ</span>
-        <span><strong>ヘルピア</strong><small>AI駆動開発の現場点検</small></span>
-      </div>
-      <nav class="studio-nav" aria-label="作った人">
-        <a class="studio" href="https://mukai.works/products">ほかの製品</a>
-        <a class="studio" href="https://mukai.works/engineer">開発者のプロフィール</a>
+  <div class="studio-bar">
+    <div class="wrap">
+      <a class="studio" href="/"><img :src="'/mark.svg'" alt="" />ムカイクリエイトスタジオ</a>
+      <nav aria-label="サイト">
+        <a href="/products">製品一覧</a>
+        <a href="/notes">ブログ</a>
+        <a href="/#contact">お問い合わせ</a>
       </nav>
     </div>
-  </header>
+  </div>
+  <div class="wrap product-head">
+    <p class="pname">ヘルピア</p>
+    <p class="ptag">AI駆動開発の現場点検</p>
+  </div>
 
   <main class="wrap">
     <section class="hero">
@@ -226,16 +228,21 @@ const readyCount = computed(() => r.value?.readiness.filter((c) => c.status === 
       </p>
       <div class="cta-row">
         <a class="button" :href="`mailto:${CONTACT}?subject=${encodeURIComponent('ヘルピアについて')}`">{{ CONTACT }} に相談する</a>
-        <a class="sub-link" href="https://mukai.works/engineer">作った人の経歴を見る</a>
+        <a class="sub-link" href="/engineer">作った人の経歴を見る</a>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
+  <footer class="studio-foot">
     <div class="wrap">
-      ヘルピア — <a href="https://mukai.works">ムカイクリエイトスタジオ（ムカイ）</a> ／
-      <a href="https://github.com/mukai-work/helpia">コード（GitHub）</a> ／
-      解析エンジンは C#（.NET 10）、この画面は Vue 3 で作っています。画面はあらかじめ数えた結果を表示するだけです。
+      <p><a href="https://github.com/mukai-work/helpia">コード（GitHub）</a> ／
+      解析エンジンは C#（.NET 10）、この画面は Vue 3 で作っています。画面はあらかじめ数えた結果を表示するだけです。</p>
+      <div class="studio-line">
+        <span>運営: ムカイクリエイトスタジオ</span>
+        <a href="/products">ほかの製品</a>
+        <a href="/privacy">プライバシーポリシー</a>
+        <a href="mailto:info@mukai.works">info@mukai.works</a>
+      </div>
     </div>
   </footer>
 </template>
